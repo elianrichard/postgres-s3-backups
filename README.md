@@ -37,6 +37,8 @@ A small Node.js service that runs `pg_dump` on a schedule, checks the archive, u
 
 ## Configuration
 
+All settings are environment variables. [`.env.example`](.env.example) lists every variable with an example value. Copy it as a starting point for local runs, or use it as a checklist when you set variables in Railway.
+
 ### Required
 
 | Variable | Description |
