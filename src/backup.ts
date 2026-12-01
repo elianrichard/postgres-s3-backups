@@ -22,7 +22,9 @@ export const backup = async (config: Config, signal: AbortSignal): Promise<Backu
   // A private temp dir per run: no collisions between runs and one rm cleans it all up.
   const tempDir = await mkdtemp(path.join(os.tmpdir(), "pg-backup-"));
   const filename = backupFilename(config.BACKUP_FILE_PREFIX);
-  const filePath = path.join(tempDir, filename);
+  // BACKUP_FILE_PREFIX may contain "/" (acting as a folder in the bucket);
+  // keep the local file flat.
+  const filePath = path.join(tempDir, filename.replace(/[/\\]/g, "_"));
   const warnings: string[] = [];
 
   try {
