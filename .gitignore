@@ -1,5 +1,12 @@
 dist
 node_modules
 
-# Webstorm
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editors
 .idea
+.vscode
+.DS_Store

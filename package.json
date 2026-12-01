@@ -1,26 +1,52 @@
 {
   "name": "railway-pg-s3-backup",
-  "version": "0.0.1",
-  "description": "A simple Node app to backup PostgreSQL databases to an S3 bucket",
+  "version": "1.0.0",
+  "description": "Automated PostgreSQL backups to Amazon S3, Cloudflare R2, Backblaze B2, MinIO or any S3-compatible storage. One-click deploy on Railway with cron scheduling, retention and Slack/Discord alerts.",
   "main": "dist/index.js",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node dist/index.js",
-    "build": "tsc"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/railwayapp-templates/postgres-s3-backups.git"
+  },
+  "homepage": "https://github.com/railwayapp-templates/postgres-s3-backups#readme",
+  "bugs": {
+    "url": "https://github.com/railwayapp-templates/postgres-s3-backups/issues"
   },
   "author": "Faraz Patankar",
   "license": "MIT",
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "backup",
+    "pg_dump",
+    "s3",
+    "aws-s3",
+    "cloudflare-r2",
+    "backblaze-b2",
+    "minio",
+    "railway",
+    "railway-template",
+    "cron",
+    "database-backup",
+    "disaster-recovery"
+  ],
   "devDependencies": {
-    "@types/cron": "^2.0.1",
-    "@types/node": "^20.12.4",
-    "typescript": "^5.4.4"
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.549.0",
-    "@aws-sdk/lib-storage": "^3.549.0",
-    "cron": "^3.1.6",
+    "@aws-sdk/client-s3": "^3.1182.0",
+    "@aws-sdk/lib-storage": "^3.1182.0",
+    "cron": "^4.4.2",
     "envsafe": "^2.0.3",
-    "filesize": "^10.1.1"
-  },
-  "keywords": []
+    "filesize": "^11.0.35"
+  }
 }
