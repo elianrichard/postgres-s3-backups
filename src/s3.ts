@@ -40,7 +40,32 @@ export const createS3Client = (config: Config) => {
     options.endpoint = config.AWS_S3_ENDPOINT;
   }
 
-  return new S3Client(options);
+  const client = new S3Client(options);
+
+  if (config.SUPPORT_OBJECT_LOCK) {
+    // Multipart uploads with checksums must list each part's checksum in
+    // CompleteMultipartUpload. lib-storage takes it from the UploadPart
+    // response, but some S3-compatible providers don't echo it back. Fall
+    // back to the checksum the SDK computed and sent with the part.
+    client.middlewareStack.add(
+      (next, context) => async (args) => {
+        const result = await next(args);
+
+        if (context.commandName === "UploadPartCommand") {
+          const output = result.output as { ChecksumCRC32?: string };
+          const headers = (args.request as { headers?: Record<string, string> } | undefined)?.headers;
+          const sent = headers?.["x-amz-checksum-crc32"];
+
+          if (!output.ChecksumCRC32 && sent) output.ChecksumCRC32 = sent;
+        }
+
+        return result;
+      },
+      { step: "finalizeRequest", name: "fillMissingPartChecksum" }
+    );
+  }
+
+  return client;
 };
 
 export const objectKey = (config: Config, filename: string) =>
