@@ -89,7 +89,7 @@ These are Docker build arguments. Railway passes service variables with the same
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `PG_VERSION` | `18` | Major version of the PostgreSQL client tools. It must be **the same as or newer than** your database server's version. |
+| `PG_VERSION` | `18` | Major version of the PostgreSQL client tools. It must be **the same as or newer than** your database server's version. The default backs up Postgres 9.2–18, including 17, so most setups don't need to set it. |
 | `NODE_VERSION` | `26` | Node.js version of the image. |
 
 ## Restoring a backup
