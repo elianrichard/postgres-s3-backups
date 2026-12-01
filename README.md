@@ -26,7 +26,7 @@ A small Node.js service that runs `pg_dump` on a schedule, checks the archive, u
    - `AWS_S3_ENDPOINT` if you're not on AWS
 3. Pick a scheduling mode:
 
-   **Recommended: Railway cron.** Set `SINGLE_SHOT_MODE=true`. Then, in the service **Settings → Cron Schedule**, enter a schedule such as `0 5 * * *`. Railway starts the container on that schedule, the backup runs once and the container exits, so you only pay while it runs.
+   **Recommended: Railway cron.** Set `SINGLE_SHOT_MODE=true`. Then, in the service **Settings → Cron Schedule**, enter a schedule such as `0 5 * * *`. Railway starts the container on that schedule, the backup runs once and the container exits, so you only pay while it runs. Railway cron schedules are in UTC and runs must be at least 5 minutes apart. Also set **Settings → Restart Policy** to **Never**. Otherwise a failed run (exit code 1) can be restarted up to 10 times, and each restart sends another alert.
 
    **Built-in scheduler.** Leave `SINGLE_SHOT_MODE` unset and set `BACKUP_CRON_SCHEDULE`. The container stays up and backs up on that schedule.
 

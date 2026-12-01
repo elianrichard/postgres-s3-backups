@@ -55,6 +55,10 @@ Each S3 error comes with a hint. The common ones:
 | `InvalidRequest ... Content-MD5 OR x-amz-checksum` | The bucket has Object Lock. Set `SUPPORT_OBJECT_LOCK=true`. |
 | Errors mentioning checksums or `aws-chunked` on an S3-compatible provider | Make sure `SUPPORT_OBJECT_LOCK` is off unless you need it. Some providers don't support the extra checksum headers. |
 
+## A failed run keeps restarting / repeated alerts
+
+A failed run exits with code 1. Railway's default restart policy is *On Failure* (up to 10 restarts), so a bad config or wrong password can cause a burst of reruns. For single-shot cron services, set **Settings → Restart Policy → Never**. The next scheduled run will try again.
+
 ## Railway cron runs overlap or are skipped
 
 Railway skips a cron run if the previous one is still running. Every run here has a hard deadline (`BACKUP_TIMEOUT_MINUTES`, default 60), so a stuck run can't block later ones for more than an hour. Make sure the deadline is shorter than your cron interval.
